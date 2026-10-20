@@ -14,7 +14,51 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      contact_submissions: {
+        Row: {
+          acepta_privacidad: boolean
+          created_at: string
+          email: string
+          fecha_aproximada: string | null
+          id: string
+          idea: string | null
+          lugar: string | null
+          nombre: string
+          personas: string | null
+          que_necesitas: string | null
+          tematica: string | null
+          tipo_evento: string | null
+        }
+        Insert: {
+          acepta_privacidad?: boolean
+          created_at?: string
+          email: string
+          fecha_aproximada?: string | null
+          id?: string
+          idea?: string | null
+          lugar?: string | null
+          nombre: string
+          personas?: string | null
+          que_necesitas?: string | null
+          tematica?: string | null
+          tipo_evento?: string | null
+        }
+        Update: {
+          acepta_privacidad?: boolean
+          created_at?: string
+          email?: string
+          fecha_aproximada?: string | null
+          id?: string
+          idea?: string | null
+          lugar?: string | null
+          nombre?: string
+          personas?: string | null
+          que_necesitas?: string | null
+          tematica?: string | null
+          tipo_evento?: string | null
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
