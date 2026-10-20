@@ -8,3 +8,8 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Images live in src/assets/imagenes/ and are looked up by fixed filename (without extension) via src/lib/imagenes.ts; missing files render a labelled placeholder. Why: the owner uploads photos over time by filename.
+- Editable content lives in data files (src/lib/fotos.ts, src/lib/faq.ts, src/lib/blog.ts + src/content/blog/*). Why: adding content must not touch layout.
+- Contact form submissions are validated with zod on client and server and stored in the contact_submissions table via a server function. Why: no email sender is configured yet.

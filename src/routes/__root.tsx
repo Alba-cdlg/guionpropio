@@ -124,7 +124,7 @@ function RootComponent() {
         Ir al contenido
       </a>
       <Header />
-      <main id="contenido">
+      <main id="contenido" className="min-h-[75vh]">
         <Outlet />
       </main>
       <Footer />
