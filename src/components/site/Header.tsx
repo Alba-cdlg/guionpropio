@@ -16,7 +16,7 @@ export function Header() {
     <header className="sticky top-0 z-40 border-b border-piedra bg-crema/95 backdrop-blur">
       <div className="contenedor flex items-center justify-between gap-3 py-3">
         <Link to="/" className="shrink-0 p-1" onClick={() => setAbierto(false)}>
-          <img src={logoCompleto.url} alt="Guion Propio" className="h-12 w-auto md:h-14" />
+          <img src={logoCompleto.url} alt="Guion Propio" className="h-14 w-auto md:h-16" />
         </Link>
 
         <nav aria-label="Principal" className="hidden items-center gap-8 md:flex">
