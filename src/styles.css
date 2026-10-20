@@ -1,31 +1,35 @@
 @import "tailwindcss" source(none);
+@import "@fontsource-variable/fraunces/index.css";
+@import "@fontsource-variable/figtree/index.css";
 @source "../src";
 @import "tw-animate-css";
 
 @custom-variant dark (&:is(.dark *));
 
 /*
- * Design system definition.
- *
- * The @theme inline block maps CSS custom properties to Tailwind utility
- * classes (e.g. --color-primary -> bg-primary, text-primary).
- *
- * The :root and .dark blocks define the actual color values using oklch.
- * All colors MUST use oklch format.
- *
- * To add a new semantic color:
- * 1. Add the variable to :root (light value) and .dark (dark value)
- * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ * Guion Propio — sistema de diseño.
+ * Paleta de marca (HEX exactos, pedidos por la clienta):
+ *   morado guion #362C59 · morado noche #251C40 · morado medio #595799
+ *   crema papel #F6F1E7 · piedra cálida #D9CDBA · mostaza escena #D9A441 · tinta #2B2533
  */
 
 @theme inline {
+  --font-display: "Fraunces Variable", Georgia, serif;
+  --font-sans: "Figtree Variable", system-ui, sans-serif;
+
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
-  --radius-2xl: calc(var(--radius) + 8px);
-  --radius-3xl: calc(var(--radius) + 12px);
-  --radius-4xl: calc(var(--radius) + 16px);
+
+  --color-guion: var(--guion);
+  --color-noche: var(--noche);
+  --color-medio: var(--medio);
+  --color-crema: var(--crema);
+  --color-piedra: var(--piedra);
+  --color-mostaza: var(--mostaza);
+  --color-tinta: var(--tinta);
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -45,100 +49,210 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  --color-ring-offset-background: var(--background);
-  --color-chart-1: var(--chart-1);
-  --color-chart-2: var(--chart-2);
-  --color-chart-3: var(--chart-3);
-  --color-chart-4: var(--chart-4);
-  --color-chart-5: var(--chart-5);
-  --color-sidebar: var(--sidebar);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-ring: var(--sidebar-ring);
 }
 
 :root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.129 0.042 264.695);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.129 0.042 264.695);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.129 0.042 264.695);
-  --primary: oklch(0.208 0.042 265.755);
-  --primary-foreground: oklch(0.984 0.003 247.858);
-  --secondary: oklch(0.968 0.007 247.896);
-  --secondary-foreground: oklch(0.208 0.042 265.755);
-  --muted: oklch(0.968 0.007 247.896);
-  --muted-foreground: oklch(0.554 0.046 257.417);
-  --accent: oklch(0.968 0.007 247.896);
-  --accent-foreground: oklch(0.208 0.042 265.755);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.929 0.013 255.508);
-  --input: oklch(0.929 0.013 255.508);
-  --ring: oklch(0.704 0.04 256.788);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.984 0.003 247.858);
-  --sidebar-foreground: oklch(0.129 0.042 264.695);
-  --sidebar-primary: oklch(0.208 0.042 265.755);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.968 0.007 247.896);
-  --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
-  --sidebar-border: oklch(0.929 0.013 255.508);
-  --sidebar-ring: oklch(0.704 0.04 256.788);
-}
+  --radius: 0.5rem;
 
-.dark {
-  --background: oklch(0.129 0.042 264.695);
-  --foreground: oklch(0.984 0.003 247.858);
-  --card: oklch(0.208 0.042 265.755);
-  --card-foreground: oklch(0.984 0.003 247.858);
-  --popover: oklch(0.208 0.042 265.755);
-  --popover-foreground: oklch(0.984 0.003 247.858);
-  --primary: oklch(0.929 0.013 255.508);
-  --primary-foreground: oklch(0.208 0.042 265.755);
-  --secondary: oklch(0.279 0.041 260.031);
-  --secondary-foreground: oklch(0.984 0.003 247.858);
-  --muted: oklch(0.279 0.041 260.031);
-  --muted-foreground: oklch(0.704 0.04 256.788);
-  --accent: oklch(0.279 0.041 260.031);
-  --accent-foreground: oklch(0.984 0.003 247.858);
-  --destructive: oklch(0.704 0.191 22.216);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.551 0.027 264.364);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.208 0.042 265.755);
-  --sidebar-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.279 0.041 260.031);
-  --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.551 0.027 264.364);
+  --guion: #362c59;
+  --noche: #251c40;
+  --medio: #595799;
+  --crema: #f6f1e7;
+  --piedra: #d9cdba;
+  --mostaza: #d9a441;
+  --tinta: #2b2533;
+  --error: #9b2c2c;
+
+  --background: var(--crema);
+  --foreground: var(--tinta);
+  --card: var(--piedra);
+  --card-foreground: var(--tinta);
+  --popover: var(--crema);
+  --popover-foreground: var(--tinta);
+  --primary: var(--guion);
+  --primary-foreground: var(--crema);
+  --secondary: var(--mostaza);
+  --secondary-foreground: var(--noche);
+  --muted: var(--piedra);
+  --muted-foreground: var(--tinta);
+  --accent: var(--piedra);
+  --accent-foreground: var(--tinta);
+  --destructive: var(--error);
+  --destructive-foreground: var(--crema);
+  --border: color-mix(in oklab, var(--medio) 45%, var(--crema));
+  --input: var(--medio);
+  --ring: var(--guion);
 }
 
 @layer base {
   * {
     border-color: var(--color-border);
   }
-
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    color: var(--guion);
+    line-height: 1.12;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    font-variation-settings: "SOFT" 50, "WONK" 0;
+  }
+  :focus-visible {
+    outline: 3px solid var(--guion);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  .bloque-marca :focus-visible {
+    outline-color: var(--mostaza);
+  }
+}
+
+/* Subrayado grueso en mostaza (decorativo, nunca como color de texto) */
+@utility subrayado {
+  background-image: linear-gradient(var(--mostaza), var(--mostaza));
+  background-repeat: no-repeat;
+  background-size: 100% 0.16em;
+  background-position: 0 92%;
+  padding-bottom: 0.04em;
+}
+
+@utility contenedor {
+  width: 100%;
+  max-width: 76rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+  @media (min-width: 768px) {
+    padding-inline: 2rem;
+  }
+}
+
+@utility btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0.75rem 1.5rem;
+  border-radius: 999px;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 1rem;
+  line-height: 1.2;
+  text-align: center;
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+@utility btn-principal {
+  background-color: var(--guion);
+  color: var(--crema);
+  &:hover {
+    background-color: var(--noche);
+  }
+}
+
+@utility btn-secundario {
+  background-color: var(--mostaza);
+  color: var(--noche);
+  &:hover {
+    background-color: color-mix(in oklab, var(--mostaza) 85%, var(--noche));
+  }
+}
+
+@utility enlace {
+  color: var(--guion);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+  &:hover {
+    text-decoration-thickness: 2px;
+  }
+}
+
+/* Raya de diálogo como separador decorativo */
+@utility raya {
+  font-family: var(--font-display);
+  color: var(--medio);
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+@utility aparece {
+  animation: aparece 0.7s ease-out both;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+@keyframes aparece {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Titular de portada: una sola línea a todo el ancho; en pantallas muy estrechas, dos */
+@utility titular-portada {
+  font-size: clamp(2.5rem, 11vw, 3.5rem);
+  line-height: 1.05;
+  @media (min-width: 480px) {
+    white-space: nowrap;
+    font-size: min(6.35vw, 6.25rem);
+  }
+}
+
+/* Texto largo del blog: unos 68 caracteres por línea */
+@utility prosa {
+  max-width: 68ch;
+  & p {
+    margin-top: 1.1em;
+  }
+  & h2 {
+    font-size: clamp(1.6rem, 4vw, 2.1rem);
+    margin-top: 2.2em;
+  }
+  & h3 {
+    font-size: clamp(1.25rem, 3vw, 1.5rem);
+    margin-top: 1.8em;
+  }
+  & ul {
+    margin-top: 1em;
+    padding-left: 1.25em;
+    list-style: disc;
+  }
+  & li {
+    margin-top: 0.4em;
+  }
+  & li::marker {
+    color: var(--medio);
+  }
+  & strong {
+    font-weight: 700;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
