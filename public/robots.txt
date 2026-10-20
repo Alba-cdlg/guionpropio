@@ -1,8 +1,5 @@
 User-agent: *
 Allow: /
-Disallow: /aviso-legal
-Disallow: /privacidad
-Disallow: /cookies
 
 # Cambia el dominio cuando esté definido
 Sitemap: https://guionpropio.es/sitemap.xml
