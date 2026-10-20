@@ -53,14 +53,14 @@ function Contacto() {
     e.preventDefault();
     const fd = new FormData(e.currentTarget);
     const datos = Object.fromEntries(fd.entries()) as Record<string, unknown>;
-    datos.acepta_privacidad = fd.get("acepta_privacidad") === "on";
+    datos["acepta_privacidad"] = fd.get("acepta_privacidad") === "on";
     const r = contactoSchema.safeParse(datos);
     if (!r.success) {
       const errs: Record<string, string> = {};
       for (const i of r.error.issues) errs[String(i.path[0])] ??= i.message;
       setErrores(errs);
       const primero = Object.keys(errs)[0];
-      document.getElementById(primero)?.focus();
+      if (primero) document.getElementById(primero)?.focus();
       return;
     }
     setErrores({});
@@ -134,8 +134,8 @@ function Contacto() {
               name="acepta_privacidad"
               type="checkbox"
               className="mt-1 h-6 w-6 shrink-0 accent-guion"
-              aria-invalid={errores.acepta_privacidad ? true : undefined}
-              aria-describedby={errores.acepta_privacidad ? "acepta_privacidad-error" : undefined}
+              aria-invalid={errores["acepta_privacidad"] ? true : undefined}
+              aria-describedby={errores["acepta_privacidad"] ? "acepta_privacidad-error" : undefined}
             />
             <label htmlFor="acepta_privacidad">
               [TEXTO LEGAL PENDIENTE] ·{" "}
@@ -144,9 +144,9 @@ function Contacto() {
               </Link>
             </label>
           </div>
-          {errores.acepta_privacidad && (
+          {errores["acepta_privacidad"] && (
             <p id="acepta_privacidad-error" className="mt-2 text-[0.95rem] text-destructive">
-              {errores.acepta_privacidad}
+              {errores["acepta_privacidad"]}
             </p>
           )}
         </div>
