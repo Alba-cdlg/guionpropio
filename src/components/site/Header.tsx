@@ -8,6 +8,7 @@ import { FOTOS_NAV_LABEL } from "@/lib/config";
 const enlaces = [
   { to: "/", label: "Inicio" },
   { to: "/fotos", label: FOTOS_NAV_LABEL },
+  { to: "/blog", label: "Blog" },
 ] as const;
 
 export function Header() {
@@ -26,7 +27,7 @@ export function Header() {
               to={e.to}
               className="inline-flex min-h-11 items-center font-medium text-tinta hover:text-guion"
               activeProps={{ className: "text-guion underline decoration-mostaza decoration-2 underline-offset-8" }}
-              activeOptions={{ exact: true }}
+              activeOptions={e.to === "/blog" ? { exact: false } : { exact: true }}
             >
               {e.label}
             </Link>
@@ -62,7 +63,7 @@ export function Header() {
                   to={e.to}
                   className="flex min-h-12 items-center text-lg font-medium text-tinta"
                   activeProps={{ className: "text-guion" }}
-                  activeOptions={{ exact: true }}
+                  activeOptions={e.to === "/blog" ? { exact: false } : { exact: true }}
                   onClick={() => setAbierto(false)}
                 >
                   {e.label}
