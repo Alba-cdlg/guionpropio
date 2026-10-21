@@ -63,7 +63,7 @@ export function Header() {
                   to={e.to}
                   className="flex min-h-12 items-center text-lg font-medium text-tinta"
                   activeProps={{ className: "text-guion" }}
-                  activeOptions={{ exact: true }}
+                  activeOptions={e.to === "/blog" ? { exact: false } : { exact: true }}
                   onClick={() => setAbierto(false)}
                 >
                   {e.label}
