@@ -146,7 +146,7 @@ function Inicio() {
             <h2 className="text-3xl md:text-5xl">
               Detrás de cada evento hay una persona.
               <br />
-              <span className="subrayado">Y detrás de este proyecto, estoy yo.</span>
+              <span className="subrayado">Y detrás de este proyecto, estoy yo</span>
             </h2>
             <div className="mt-8 space-y-4">
               <p>
