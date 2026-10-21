@@ -11,8 +11,7 @@ export const articulo: Articulo = {
     "Organizar una fiesta temática sin perder la cabeza es posible: qué decidir primero, cómo coordinar proveedores y cuándo compensa pedir ayuda.",
   imagen: "blog-organizar-fiesta-tematica",
   imagenEtiqueta: "blog-organizar-fiesta-tematica.jpg · horizontal 16:9 · Foto · mesa o detalle temático, luz cálida",
-  imagenAlt:
-    "Comedor de boda temática con velas blancas suspendidas, mesas vestidas con mantelería clara, pilas de libros, arreglos florales y sillas decoradas con bufandas de colores.",
+  imagenAlt: "Boda temática con ambientación en Harry Potter",
   extracto:
     "Empieza siempre igual. Tienes una idea, te hace ilusión y en tu cabeza ya está todo montado: la mesa, la música, la cara de la gente al entrar.",
   Cuerpo,
