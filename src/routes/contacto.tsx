@@ -1,9 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState, type FormEvent } from "react";
 
-import { contactoSchema } from "@/lib/contacto";
+import { contactoSchema, opcionesAyuda } from "@/lib/contacto";
 import { enviarContacto } from "@/lib/contacto.functions";
-import { INSTAGRAM_URL } from "@/lib/config";
 
 const TITLE = "Cuéntame tu idea | Guion Propio";
 const DESC = "Cuéntame qué quieres celebrar y con qué temática. La valoración inicial de tu evento es sin coste y sin compromiso.";
@@ -26,7 +25,8 @@ type Campo = {
   name: string;
   label: string;
   type?: "email" | "text";
-  area?: "corta" | "larga";
+  area?: "larga";
+  radio?: boolean;
   required?: boolean;
 };
 
@@ -38,12 +38,21 @@ const campos: Campo[] = [
   { name: "fecha_aproximada", label: "Fecha aproximada" },
   { name: "lugar", label: "Lugar o municipio" },
   { name: "personas", label: "Número aproximado de personas" },
-  { name: "que_necesitas", label: "Qué necesitas que me encargue de organizar", area: "corta" },
-  { name: "idea", label: "Cuéntame tu idea", area: "larga" },
+  { name: "que_necesitas", label: "¿En qué te gustaría que te ayudara?", radio: true, required: true },
+  { name: "idea", label: "Cuéntame tu idea", area: "larga", required: true },
 ];
 
 const inputCls =
   "mt-2 block w-full rounded-md border border-medio bg-crema px-4 py-3 text-base text-tinta focus-visible:outline-guion aria-[invalid=true]:border-destructive";
+
+function Error({ id, msg }: { id: string; msg?: string }) {
+  if (!msg) return null;
+  return (
+    <p id={`${id}-error`} className="mt-2 text-[0.95rem] text-destructive">
+      {msg}
+    </p>
+  );
+}
 
 function Contacto() {
   const [errores, setErrores] = useState<Record<string, string>>({});
@@ -60,7 +69,7 @@ function Contacto() {
       for (const i of r.error.issues) errs[String(i.path[0])] ??= i.message;
       setErrores(errs);
       const primero = Object.keys(errs)[0];
-      if (primero) document.getElementById(primero)?.focus();
+      if (primero) (document.getElementById(primero) ?? document.querySelector<HTMLElement>(`[name="${primero}"]`))?.focus();
       return;
     }
     setErrores({});
@@ -76,9 +85,11 @@ function Contacto() {
   if (estado === "ok") {
     return (
       <div className="contenedor max-w-2xl pt-16 md:pt-24">
-        <h1 className="text-4xl md:text-6xl">¿Tienes una idea? Hablemos.</h1>
-        <div role="status" className="mt-10 rounded-lg border-l-4 border-mostaza bg-piedra p-6 text-lg">
-          Mensaje recibido. Tu idea ya está en buenas manos; en cuanto la revise, te escribo.
+        <div role="status">
+          <h1 className="text-4xl md:text-6xl">¡Gracias por contarme tu idea!</h1>
+          <p className="mt-8 text-lg">
+            Tu solicitud se ha enviado correctamente. La revisaré con calma y te escribiré con los siguientes pasos.
+          </p>
         </div>
       </div>
     );
@@ -90,9 +101,48 @@ function Contacto() {
         ¿Tienes una idea? <span className="subrayado">Hablemos.</span>
       </h1>
 
+      <p className="mt-8">
+        Cuéntame qué te gustaría celebrar y lo que tengas pensado hasta ahora. No hace falta que tengas todo decidido: si algo todavía no lo sabes, puedes dejarlo en blanco o exponerme tus dudas.
+      </p>
+      <p className="mt-2 text-sm">Los campos con * son obligatorios.</p>
+
       <form noValidate onSubmit={onSubmit} className="mt-10 space-y-6">
         {campos.map((c) => {
           const err = errores[c.name];
+          const asterisco = c.required && <span aria-hidden="true"> *</span>;
+          if (c.radio) {
+            return (
+              <fieldset
+                key={c.name}
+                aria-required="true"
+                aria-invalid={err ? true : undefined}
+                aria-describedby={err ? `${c.name}-error` : undefined}
+              >
+                <legend className="font-medium text-tinta">
+                  {c.label}
+                  {asterisco}
+                </legend>
+                <div className="mt-3 space-y-2">
+                  {opcionesAyuda.map((op, i) => (
+                    <label
+                      key={op}
+                      className="flex min-h-12 cursor-pointer items-center gap-3 rounded-md border border-medio bg-crema px-4 py-3 has-[:checked]:border-guion has-[:checked]:bg-piedra"
+                    >
+                      <input
+                        type="radio"
+                        name={c.name}
+                        value={op}
+                        id={i === 0 ? c.name : undefined}
+                        className="h-5 w-5 shrink-0 accent-guion"
+                      />
+                      <span>{op}</span>
+                    </label>
+                  ))}
+                </div>
+                <Error id={c.name} msg={err} />
+              </fieldset>
+            );
+          }
           const props = {
             id: c.name,
             name: c.name,
@@ -105,18 +155,14 @@ function Contacto() {
             <div key={c.name}>
               <label htmlFor={c.name} className="font-medium text-tinta">
                 {c.label}
-                {c.required && <span className="text-guion"> (obligatorio)</span>}
+                {asterisco}
               </label>
               {c.area ? (
-                <textarea {...props} rows={c.area === "larga" ? 7 : 3} />
+                <textarea {...props} rows={7} />
               ) : (
                 <input {...props} type={c.type ?? "text"} autoComplete={c.name === "nombre" ? "name" : c.name === "email" ? "email" : undefined} />
               )}
-              {err && (
-                <p id={`${c.name}-error`} className="mt-2 text-[0.95rem] text-destructive">
-                  {err}
-                </p>
-              )}
+              <Error id={c.name} msg={err} />
             </div>
           );
         })}
@@ -134,6 +180,7 @@ function Contacto() {
               name="acepta_privacidad"
               type="checkbox"
               className="mt-1 h-6 w-6 shrink-0 accent-guion"
+              aria-required="true"
               aria-invalid={errores["acepta_privacidad"] ? true : undefined}
               aria-describedby={errores["acepta_privacidad"] ? "acepta_privacidad-error" : undefined}
             />
@@ -142,13 +189,10 @@ function Contacto() {
               <Link to="/privacidad" className="enlace">
                 Política de privacidad
               </Link>
+              <span aria-hidden="true"> *</span>
             </label>
           </div>
-          {errores["acepta_privacidad"] && (
-            <p id="acepta_privacidad-error" className="mt-2 text-[0.95rem] text-destructive">
-              {errores["acepta_privacidad"]}
-            </p>
-          )}
+          <Error id="acepta_privacidad" msg={errores["acepta_privacidad"]} />
         </div>
 
         {estado === "fallo" && (
@@ -158,17 +202,12 @@ function Contacto() {
         )}
 
         <button type="submit" className="btn btn-principal w-full sm:w-auto" disabled={estado === "enviando"}>
-          {estado === "enviando" ? "Enviando…" : "Cuéntame tu idea"}
+          {estado === "enviando" ? "Enviando…" : "Enviar mi idea"}
         </button>
       </form>
 
       <p className="mt-10">
-        La valoración inicial es sin coste y sin compromiso. No hace falta que tengas todo cerrado ni que sepas exactamente qué necesitas.
-      </p>
-      <p className="mt-4">
-        <a href={INSTAGRAM_URL} target="_blank" rel="noopener" className="enlace inline-flex min-h-11 items-center">
-          Instagram
-        </a>
+        La valoración inicial es sin coste y sin compromiso. Enviar este formulario no supone una contratación ni una reserva de fecha.
       </p>
     </div>
   );
