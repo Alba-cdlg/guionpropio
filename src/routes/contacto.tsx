@@ -45,7 +45,7 @@ const campos: Campo[] = [
 const inputCls =
   "mt-2 block w-full rounded-md border border-medio bg-crema px-4 py-3 text-base text-tinta focus-visible:outline-guion aria-[invalid=true]:border-destructive";
 
-function Error({ id, msg }: { id: string; msg?: string }) {
+function Error({ id, msg }: { id: string; msg?: string | undefined }) {
   if (!msg) return null;
   return (
     <p id={`${id}-error`} className="mt-2 text-[0.95rem] text-destructive">
