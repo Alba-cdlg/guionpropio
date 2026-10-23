@@ -28,12 +28,17 @@ type Campo = {
   area?: "larga";
   radio?: boolean;
   required?: boolean;
+  placeholder?: string;
 };
 
 const campos: Campo[] = [
   { name: "nombre", label: "Nombre", required: true },
   { name: "email", label: "Email", type: "email", required: true },
-  { name: "tipo_evento", label: "Tipo de evento" },
+  {
+    name: "tipo_evento",
+    label: "Tipo de evento",
+    placeholder: "Por ejemplo: cumpleaños, boda, aniversario, graduación, comida familiar…",
+  },
   { name: "tematica", label: "Temática o universo" },
   { name: "fecha_aproximada", label: "Fecha aproximada" },
   { name: "lugar", label: "Lugar o municipio" },
@@ -43,7 +48,7 @@ const campos: Campo[] = [
 ];
 
 const inputCls =
-  "mt-2 block w-full rounded-md border border-medio bg-crema px-4 py-3 text-base text-tinta focus-visible:outline-guion aria-[invalid=true]:border-destructive";
+  "mt-2 block w-full rounded-md border border-medio bg-crema px-4 py-3 text-base text-tinta placeholder:text-medio focus-visible:outline-guion aria-[invalid=true]:border-destructive";
 
 function Error({ id, msg }: { id: string; msg?: string | undefined }) {
   if (!msg) return null;
@@ -146,6 +151,7 @@ function Contacto() {
           const props = {
             id: c.name,
             name: c.name,
+            placeholder: c.placeholder,
             "aria-invalid": err ? true : undefined,
             "aria-describedby": err ? `${c.name}-error` : undefined,
             "aria-required": c.required || undefined,
