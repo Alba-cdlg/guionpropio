@@ -1,1 +1,0 @@
-SELECT count(*) AS total FROM public.contact_submissions;
