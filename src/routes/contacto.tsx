@@ -132,7 +132,6 @@ function Contacto() {
               Quiero mi presupuesto
             </button>
           </form>
-        )}
       </div>
     </div>
   );
