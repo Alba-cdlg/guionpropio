@@ -54,7 +54,8 @@ function Contacto() {
       return;
     }
     setErrores({});
-    setNombreEnviado(r.data.nombre);
+    guardarAcceso(r.data.nombre, r.data.email);
+    void navigate({ to: "/presupuesto" });
   }
 
   return (
