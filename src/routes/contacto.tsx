@@ -68,14 +68,7 @@ function Contacto() {
         <h2 className="text-2xl md:text-3xl">Calcula tu presupuesto orientativo</h2>
         <p className="mt-3">Déjame tu nombre y tu email y empezamos. Son unas pocas preguntas.</p>
 
-        {nombreEnviado ? (
-          <div role="status" className="mt-8">
-            <p className="font-display text-2xl md:text-3xl">
-              Perfecto, {nombreEnviado}. La calculadora estará disponible muy pronto.
-            </p>
-          </div>
-        ) : (
-          <form noValidate onSubmit={onSubmit} className="mt-8 space-y-6">
+        <form noValidate onSubmit={onSubmit} className="mt-8 space-y-6">
             <div>
               <label htmlFor="nombre" className="font-medium text-tinta">
                 Tu nombre<span aria-hidden="true"> *</span>
