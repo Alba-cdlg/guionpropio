@@ -1,7 +1,8 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useState, type FormEvent } from "react";
 
 import { accesoSchema } from "@/lib/contacto";
+import { guardarAcceso } from "@/lib/presupuesto";
 
 const TITLE = "Cuéntame tu idea | Guion Propio";
 const DESC = "Cuéntame qué quieres celebrar y con qué temática. La valoración inicial de tu evento es sin coste y sin compromiso.";
@@ -33,8 +34,8 @@ function Error({ id, msg }: { id: string; msg?: string | undefined }) {
 }
 
 function Contacto() {
+  const navigate = useNavigate();
   const [errores, setErrores] = useState<Record<string, string>>({});
-  const [nombreEnviado, setNombreEnviado] = useState("");
 
   function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
