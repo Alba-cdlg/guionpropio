@@ -14,6 +14,7 @@ import { Route as AvisoLegalRouteImport } from './routes/aviso-legal'
 import { Route as ContactoRouteImport } from './routes/contacto'
 import { Route as CookiesRouteImport } from './routes/cookies'
 import { Route as FotosRouteImport } from './routes/fotos'
+import { Route as PresupuestoRouteImport } from './routes/presupuesto'
 import { Route as PrivacidadRouteImport } from './routes/privacidad'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as BlogIndexRouteImport } from './routes/blog.index'
@@ -44,6 +45,11 @@ const FotosRoute = FotosRouteImport.update({
   path: '/fotos',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PresupuestoRoute = PresupuestoRouteImport.update({
+  id: '/presupuesto',
+  path: '/presupuesto',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PrivacidadRoute = PrivacidadRouteImport.update({
   id: '/privacidad',
   path: '/privacidad',
@@ -71,6 +77,7 @@ export interface FileRoutesByFullPath {
   '/contacto': typeof ContactoRoute
   '/cookies': typeof CookiesRoute
   '/fotos': typeof FotosRoute
+  '/presupuesto': typeof PresupuestoRoute
   '/privacidad': typeof PrivacidadRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/blog/$slug': typeof BlogSlugRoute
@@ -82,6 +89,7 @@ export interface FileRoutesByTo {
   '/contacto': typeof ContactoRoute
   '/cookies': typeof CookiesRoute
   '/fotos': typeof FotosRoute
+  '/presupuesto': typeof PresupuestoRoute
   '/privacidad': typeof PrivacidadRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/blog/$slug': typeof BlogSlugRoute
@@ -94,6 +102,7 @@ export interface FileRoutesById {
   '/contacto': typeof ContactoRoute
   '/cookies': typeof CookiesRoute
   '/fotos': typeof FotosRoute
+  '/presupuesto': typeof PresupuestoRoute
   '/privacidad': typeof PrivacidadRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/blog/$slug': typeof BlogSlugRoute
@@ -107,6 +116,7 @@ export interface FileRouteTypes {
     | '/contacto'
     | '/cookies'
     | '/fotos'
+    | '/presupuesto'
     | '/privacidad'
     | '/sitemap.xml'
     | '/blog/$slug'
@@ -118,6 +128,7 @@ export interface FileRouteTypes {
     | '/contacto'
     | '/cookies'
     | '/fotos'
+    | '/presupuesto'
     | '/privacidad'
     | '/sitemap.xml'
     | '/blog/$slug'
@@ -129,6 +140,7 @@ export interface FileRouteTypes {
     | '/contacto'
     | '/cookies'
     | '/fotos'
+    | '/presupuesto'
     | '/privacidad'
     | '/sitemap.xml'
     | '/blog/$slug'
@@ -141,6 +153,7 @@ export interface RootRouteChildren {
   ContactoRoute: typeof ContactoRoute
   CookiesRoute: typeof CookiesRoute
   FotosRoute: typeof FotosRoute
+  PresupuestoRoute: typeof PresupuestoRoute
   PrivacidadRoute: typeof PrivacidadRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   BlogSlugRoute: typeof BlogSlugRoute
@@ -184,6 +197,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FotosRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/presupuesto': {
+      id: '/presupuesto'
+      path: '/presupuesto'
+      fullPath: '/presupuesto'
+      preLoaderRoute: typeof PresupuestoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/privacidad': {
       id: '/privacidad'
       path: '/privacidad'
@@ -221,6 +241,7 @@ const rootRouteChildren: RootRouteChildren = {
   ContactoRoute: ContactoRoute,
   CookiesRoute: CookiesRoute,
   FotosRoute: FotosRoute,
+  PresupuestoRoute: PresupuestoRoute,
   PrivacidadRoute: PrivacidadRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   BlogSlugRoute: BlogSlugRoute,

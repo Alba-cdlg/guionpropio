@@ -1,7 +1,8 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useState, type FormEvent } from "react";
 
 import { accesoSchema } from "@/lib/contacto";
+import { guardarAcceso } from "@/lib/presupuesto";
 
 const TITLE = "Cuéntame tu idea | Guion Propio";
 const DESC = "Cuéntame qué quieres celebrar y con qué temática. La valoración inicial de tu evento es sin coste y sin compromiso.";
@@ -33,8 +34,8 @@ function Error({ id, msg }: { id: string; msg?: string | undefined }) {
 }
 
 function Contacto() {
+  const navigate = useNavigate();
   const [errores, setErrores] = useState<Record<string, string>>({});
-  const [nombreEnviado, setNombreEnviado] = useState("");
 
   function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -53,7 +54,8 @@ function Contacto() {
       return;
     }
     setErrores({});
-    setNombreEnviado(r.data.nombre);
+    guardarAcceso(r.data.nombre, r.data.email);
+    void navigate({ to: "/presupuesto" });
   }
 
   return (
@@ -66,14 +68,7 @@ function Contacto() {
         <h2 className="text-2xl md:text-3xl">Calcula tu presupuesto orientativo</h2>
         <p className="mt-3">Déjame tu nombre y tu email y empezamos. Son unas pocas preguntas.</p>
 
-        {nombreEnviado ? (
-          <div role="status" className="mt-8">
-            <p className="font-display text-2xl md:text-3xl">
-              Perfecto, {nombreEnviado}. La calculadora estará disponible muy pronto.
-            </p>
-          </div>
-        ) : (
-          <form noValidate onSubmit={onSubmit} className="mt-8 space-y-6">
+        <form noValidate onSubmit={onSubmit} className="mt-8 space-y-6">
             <div>
               <label htmlFor="nombre" className="font-medium text-tinta">
                 Tu nombre<span aria-hidden="true"> *</span>
@@ -137,7 +132,6 @@ function Contacto() {
               Quiero mi presupuesto
             </button>
           </form>
-        )}
       </div>
     </div>
   );
