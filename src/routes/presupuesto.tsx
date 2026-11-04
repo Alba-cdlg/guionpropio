@@ -26,6 +26,10 @@ import {
 const TITLE = "Calcula tu presupuesto orientativo | Guion Propio";
 const DESC = "Presupuesto orientativo para tu evento temático con Guion Propio.";
 const euros = (importe: number) => new Intl.NumberFormat("es-ES", { style: "currency", currency: "EUR", maximumFractionDigits: 0 }).format(importe);
+const resumenCorto = (r: Respuestas) =>
+  [r.tipo_celebracion, r.tematica.trim(), r.fecha.trim(), r.tamano, r.duracion, r.zona]
+    .filter(Boolean)
+    .join(" · ");
 
 export const Route = createFileRoute("/presupuesto")({
   head: () => ({
@@ -233,29 +237,6 @@ function Presupuesto() {
     window.scrollTo({ top: 0 });
   }
 
-  const filasResumen: [string, string][] = [
-    ["Nombre", acceso.nombre],
-    ["Email", acceso.email],
-    ["Tipo de celebración", respuestas.tipo_celebracion],
-    ["Temática o universo", respuestas.tematica],
-    ["Fecha aproximada", respuestas.fecha],
-    ["Tamaño", respuestas.tamano],
-    ["Duración", respuestas.duracion],
-    ["Zona", respuestas.zona],
-    ["¿Ya tienes espacio?", respuestas.tiene_espacio],
-    [
-      "Espacio",
-      respuestas.espacio_concreto === "Otro espacio"
-        ? respuestas.otro_espacio
-        : respuestas.espacio_concreto,
-    ],
-    ["Servicio", respuestas.servicio],
-    ["Nivel de temática", respuestas.nivel_tematica],
-    ["Servicios a estimar", respuestas.servicios_estimar.join(", ")],
-    ["Formato de catering", respuestas.formato_catering],
-    ["Opción de música", respuestas.opcion_dj],
-    ["Tu idea", respuestas.idea],
-  ];
   const calculo = resumen ? calcularPresupuesto(respuestas) : null;
 
   return (
