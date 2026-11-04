@@ -1,0 +1,3 @@
+- [ ] Añadir cálculo con las tarifas y reglas aprobadas al resumen existente.
+- [ ] Ejecutar las seis pruebas solicitadas y verificar el flujo en la web.
+- [ ] Mostrar resultados y esperar revisión; no crear pantalla definitiva ni PDF.
