@@ -248,53 +248,121 @@ function Presupuesto() {
       <div className="mt-10 rounded-2xl border border-medio bg-piedra/40 p-6 shadow-sm md:p-10">
         {resumen ? (
           <div>
-            <h2 className="text-2xl md:text-3xl">Revisa tus respuestas</h2>
-            <dl className="mt-8 space-y-4">
-              {filasResumen.map(([etiqueta, valor]) => (
-                <div key={etiqueta} className="border-b border-medio/30 pb-3">
-                  <dt className="text-[0.95rem] font-medium text-medio">{etiqueta}</dt>
-                  <dd className="mt-0.5 whitespace-pre-line text-tinta">{valor.trim() ? valor : "—"}</dd>
-                </div>
-              ))}
-            </dl>
-            {calculo?.tipo === "personalizada" && (
-              <p className="mt-8 font-medium text-guion" role="status">{calculo.mensaje}</p>
-            )}
             {calculo?.tipo === "automatico" && (
-              <section className="mt-8 border-t border-medio/30 pt-6" aria-label="Presupuesto orientativo">
-                <h3 className="text-2xl">Presupuesto orientativo</h3>
-                <p className="mt-2 text-[0.95rem] text-medio">Euros, sin IVA</p>
-                <dl className="mt-4 space-y-3">
-                  {([
-                    ["Honorarios", calculo.honorarios],
-                    ...(calculo.espacio === 0 ? [["Espacio", 0] as [string, number]] : []),
-                    ...(respuestas.servicios_estimar.includes("Catering") ? [["Catering", calculo.catering] as [string, number]] : []),
-                    ...(respuestas.servicios_estimar.includes("Música o DJ") ? [["Música o DJ", calculo.dj] as [string, number]] : []),
-                    ["Proveedores", calculo.proveedores],
-                    ["Precio orientativo total", calculo.total],
-                  ] as [string, number][]).map(([etiqueta, importe]) => (
-                    <div key={etiqueta} className="flex flex-wrap justify-between gap-x-4 gap-y-1 border-b border-medio/30 pb-3">
-                      <dt className="font-medium">{etiqueta}</dt>
-                      <dd className="font-semibold text-guion">{euros(importe)}</dd>
+              <>
+                <h2 className="text-2xl md:text-3xl">Tu presupuesto orientativo, {acceso.nombre}</h2>
+                <p className="mt-4 text-tinta">{resumenCorto(respuestas)}</p>
+                <dl className="mt-8 space-y-3">
+                  <div className="flex flex-wrap justify-between gap-x-4 gap-y-1 border-b border-medio/30 pb-3">
+                    <dt className="font-medium text-tinta">Honorarios de organización</dt>
+                    <dd className="font-semibold text-guion">{euros(calculo.honorarios)}</dd>
+                  </div>
+                  <div className="flex flex-wrap justify-between gap-x-4 gap-y-1 border-b border-medio/30 pb-3">
+                    <dt className="font-medium text-tinta">Proveedores estimados</dt>
+                    <dd className="font-semibold text-guion">{euros(calculo.proveedores)}</dd>
+                  </div>
+                  {respuestas.servicios_estimar.includes("Catering") && (
+                    <div className="flex flex-wrap justify-between gap-x-4 gap-y-1 pl-5 text-[0.95rem]">
+                      <dt className="text-medio">Catering</dt>
+                      <dd className="font-medium text-guion">{euros(calculo.catering)}</dd>
                     </div>
-                  ))}
+                  )}
+                  {respuestas.servicios_estimar.includes("Música o DJ") && (
+                    <div className="flex flex-wrap justify-between gap-x-4 gap-y-1 pl-5 text-[0.95rem]">
+                      <dt className="text-medio">Música o DJ</dt>
+                      <dd className="font-medium text-guion">{euros(calculo.dj)}</dd>
+                    </div>
+                  )}
                 </dl>
+                <div className="mt-6 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 rounded-md border border-guion bg-crema px-4 py-4">
+                  <span className="text-lg font-semibold text-tinta">Precio orientativo total</span>
+                  <span className="text-3xl font-bold text-guion md:text-4xl">{euros(calculo.total)}</span>
+                </div>
                 {calculo.personasCatering !== null && (
-                  <p className="mt-4 text-[0.95rem]">Estimación de catering calculada sobre {calculo.personasCatering} personas dentro del tramo seleccionado.</p>
+                  <p className="mt-4 text-[0.95rem] text-tinta">
+                    Estimación de catering calculada sobre {calculo.personasCatering} personas dentro del tramo
+                    seleccionado.
+                  </p>
                 )}
-                {calculo.avisoCatering && <p className="mt-4 text-[0.95rem]">{calculo.avisoCatering}</p>}
+                {calculo.avisoCatering && <p className="mt-4 text-[0.95rem] text-tinta">{calculo.avisoCatering}</p>}
                 {calculo.pendientes.length > 0 && (
-                  <ul className="mt-4 list-disc space-y-2 pl-5 text-[0.95rem]">
-                    {calculo.pendientes.map((concepto) => <li key={concepto}>{concepto}</li>)}
-                  </ul>
+                  <section className="mt-6 rounded-md border border-medio/40 p-4" aria-label="Pendiente de definir">
+                    <h3 className="text-lg font-semibold text-tinta">Pendiente de definir</h3>
+                    <ul className="mt-2 list-disc space-y-1 pl-5 text-[0.95rem] text-tinta">
+                      {calculo.pendientes.map((concepto) => (
+                        <li key={concepto}>{concepto}</li>
+                      ))}
+                    </ul>
+                    <p className="mt-2 text-[0.95rem] text-tinta">
+                      Estos conceptos no están sumados en el precio orientativo total.
+                    </p>
+                  </section>
                 )}
-              </section>
+                <p className="mt-6 text-[0.95rem] text-tinta">
+                  Importes sin IVA. El IVA y los impuestos aplicables se detallarán en el presupuesto final.
+                </p>
+                <div className="mt-6 rounded-md border-l-4 border-mostaza bg-crema p-4">
+                  <p className="text-[0.95rem] text-tinta">
+                    Esta estimación es orientativa y no vinculante. No constituye un presupuesto, contrato ni
+                    compromiso de precio. El importe final dependerá de la fecha, disponibilidad, proveedores,
+                    necesidades concretas del evento y alcance definitivo del servicio. Las cantidades
+                    correspondientes a proveedores son estimaciones y se confirmarán con presupuestos reales.
+                  </p>
+                </div>
+                <div className="mt-8 space-y-3">
+                  <button type="button" className="btn btn-secundario w-full sm:w-auto">
+                    Reserva una videollamada y lo vemos con calma
+                  </button>
+                  <button
+                    type="button"
+                    disabled
+                    className="btn w-full border border-guion text-guion disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
+                  >
+                    Descargar mi estimación en PDF
+                  </button>
+                  <p className="text-center sm:text-left">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setResumen(false);
+                        setPaso(1);
+                        window.scrollTo({ top: 0 });
+                      }}
+                      className="text-[0.95rem] text-medio underline underline-offset-4 transition-colors hover:text-guion"
+                    >
+                      Cambiar mis respuestas
+                    </button>
+                  </p>
+                </div>
+              </>
             )}
-            <div className="mt-8">
-              <button type="button" onClick={anterior} className="btn border border-guion text-guion">
-                Anterior
-              </button>
-            </div>
+            {calculo?.tipo === "personalizada" && (
+              <>
+                <h2 className="text-2xl md:text-3xl">Tu evento, {acceso.nombre}</h2>
+                <p className="mt-4 text-tinta">{resumenCorto(respuestas)}</p>
+                <p className="mt-6 font-medium text-guion" role="status">
+                  {calculo.mensaje}
+                </p>
+                <div className="mt-8 space-y-3">
+                  <button type="button" className="btn btn-secundario w-full sm:w-auto">
+                    Reserva una videollamada y lo vemos con calma
+                  </button>
+                  <p className="text-center sm:text-left">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setResumen(false);
+                        setPaso(1);
+                        window.scrollTo({ top: 0 });
+                      }}
+                      className="text-[0.95rem] text-medio underline underline-offset-4 transition-colors hover:text-guion"
+                    >
+                      Cambiar mis respuestas
+                    </button>
+                  </p>
+                </div>
+              </>
+            )}
           </div>
         ) : (
           <div id="paso">
