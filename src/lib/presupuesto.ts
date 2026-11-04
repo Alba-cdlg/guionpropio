@@ -198,3 +198,96 @@ export function validarPaso(paso: number, r: Respuestas): Record<string, string>
   }
   return e;
 }
+
+const BASES: Record<string, number> = {
+  "Coordinación del día": 400,
+  "Organización parcial": 750,
+  "Organización integral": 1500,
+};
+const MULT_TAMANO: Record<string, number> = {
+  "Hasta 20 personas": 100, "21–40 personas": 115,
+  "41–70 personas": 130, "71–120 personas": 150,
+};
+const MULT_DURACION: Record<string, number> = {
+  "Hasta 4 horas": 100, "5–7 horas": 120, "8–10 horas": 140,
+};
+const MULT_TEMATICA: Record<string, number> = {
+  "Guiño": 100, "Ambientación": 125, "Todo el evento dentro del universo": 150,
+};
+const PERSONAS_CATERING: Record<string, number> = {
+  "Hasta 20 personas": 20, "21–40 personas": 30,
+  "41–70 personas": 55, "71–120 personas": 95,
+};
+const PRECIOS_CATERING: Record<string, number> = {
+  "Cóctel o finger food": 35, "Buffet completo": 50, "Menú sentado": 85,
+};
+const PRECIOS_DJ: Record<string, number> = {
+  "DJ básico": 250, "DJ con equipo": 550, "DJ con iluminación y efectos": 850,
+};
+const SIN_IMPORTE = [
+  "Decoración / atrezzo temático", "Fotografía o vídeo", "Animación o actividades", "Otros",
+];
+
+export type CalculoPresupuesto =
+  | { tipo: "personalizada"; mensaje: string }
+  | { tipo: "incompleto" }
+  | {
+      tipo: "automatico";
+      honorarios: number;
+      catering: number;
+      dj: number;
+      proveedores: number;
+      total: number;
+      espacio: 0 | null;
+      personasCatering: number | null;
+      pendientes: string[];
+      avisoCatering: string | null;
+    };
+
+export function calcularPresupuesto(r: Respuestas): CalculoPresupuesto {
+  if (r.tamano === "Más de 120 personas" || r.duracion === "Más de 10 horas") {
+    return {
+      tipo: "personalizada",
+      mensaje: "Para este tipo de evento, prefiero prepararte una valoración personalizada. Reserva una videollamada y lo vemos con calma.",
+    };
+  }
+  const base = BASES[r.servicio];
+  const tamano = MULT_TAMANO[r.tamano];
+  const duracion = MULT_DURACION[r.duracion];
+  const tematica = MULT_TEMATICA[r.nivel_tematica];
+  const incluyeCatering = r.servicios_estimar.includes("Catering");
+  const incluyeDj = r.servicios_estimar.includes("Música o DJ");
+  const personas = PERSONAS_CATERING[r.tamano];
+  const precioCatering = PRECIOS_CATERING[r.formato_catering];
+  const precioDj = PRECIOS_DJ[r.opcion_dj];
+  if (base === undefined || tamano === undefined || duracion === undefined || tematica === undefined ||
+      (incluyeCatering && (personas === undefined || precioCatering === undefined)) ||
+      (incluyeDj && precioDj === undefined)) return { tipo: "incompleto" };
+
+  // Producto escalado por 100³. Dividir entre 10 € y sumar medio divisor
+  // antes del cociente entero implementa el redondeo con empates hacia arriba.
+  const producto = base * tamano * duracion * tematica;
+  const divisor = 10 * 100 * 100 * 100;
+  const honorarios = Math.floor((producto + divisor / 2) / divisor) * 10;
+  const catering = incluyeCatering && personas !== undefined && precioCatering !== undefined
+    ? personas * precioCatering : 0;
+  const dj = incluyeDj && precioDj !== undefined ? precioDj : 0;
+  const pendientes = SIN_IMPORTE.filter((s) => r.servicios_estimar.includes(s))
+    .map((s) => `${s}: A definir según necesidades y proveedores`);
+  if (r.tiene_espacio === "Necesito ayuda para encontrarlo" && r.servicios_estimar.includes("Espacio")) {
+    pendientes.push("Espacio: a definir");
+  }
+  if (r.zona === "Otra zona de Asturias") {
+    pendientes.push("Desplazamiento: a definir según ubicación exacta y logística del evento");
+  }
+  return {
+    tipo: "automatico", honorarios, catering, dj,
+    proveedores: catering + dj, total: honorarios + catering + dj,
+    espacio: r.tiene_espacio === "Ya tengo espacio" ? 0 : null,
+    personasCatering: incluyeCatering && personas !== undefined ? personas : null,
+    pendientes,
+    avisoCatering: incluyeCatering && r.tiene_espacio === "Ya tengo espacio" && ESPACIOS.includes(r.espacio_concreto)
+      ? "Algunos espacios trabajan con catering propio; la estimación final se ajustará según el menú y las condiciones del espacio."
+      : null,
+  };
+}
