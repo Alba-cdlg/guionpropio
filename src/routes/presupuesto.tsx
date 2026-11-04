@@ -16,6 +16,7 @@ import {
   TIPOS_CELEBRACION,
   TOTAL_PASOS,
   ZONAS,
+  calcularPresupuesto,
   leerAcceso,
   validarPaso,
   type Acceso,
@@ -23,11 +24,18 @@ import {
 } from "@/lib/presupuesto";
 
 const TITLE = "Calcula tu presupuesto orientativo | Guion Propio";
+const DESC = "Presupuesto orientativo para tu evento temático con Guion Propio.";
+const euros = (importe: number) => new Intl.NumberFormat("es-ES", { style: "currency", currency: "EUR", maximumFractionDigits: 0 }).format(importe);
 
 export const Route = createFileRoute("/presupuesto")({
   head: () => ({
     meta: [
       { title: TITLE },
+      { name: "description", content: DESC },
+      { property: "og:title", content: TITLE },
+      { property: "og:description", content: DESC },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       { name: "robots", content: "noindex, nofollow" },
     ],
   }),
@@ -248,6 +256,7 @@ function Presupuesto() {
     ["Opción de música", respuestas.opcion_dj],
     ["Tu idea", respuestas.idea],
   ];
+  const calculo = resumen ? calcularPresupuesto(respuestas) : null;
 
   return (
     <div className="contenedor max-w-2xl pt-12 md:pt-20">
@@ -267,6 +276,39 @@ function Presupuesto() {
                 </div>
               ))}
             </dl>
+            {calculo?.tipo === "personalizada" && (
+              <p className="mt-8 font-medium text-guion" role="status">{calculo.mensaje}</p>
+            )}
+            {calculo?.tipo === "automatico" && (
+              <section className="mt-8 border-t border-medio/30 pt-6" aria-label="Presupuesto orientativo">
+                <h3 className="text-2xl">Presupuesto orientativo</h3>
+                <p className="mt-2 text-[0.95rem] text-medio">Euros, sin IVA</p>
+                <dl className="mt-4 space-y-3">
+                  {([
+                    ["Honorarios", calculo.honorarios],
+                    ...(calculo.espacio === 0 ? [["Espacio", 0] as [string, number]] : []),
+                    ...(respuestas.servicios_estimar.includes("Catering") ? [["Catering", calculo.catering] as [string, number]] : []),
+                    ...(respuestas.servicios_estimar.includes("Música o DJ") ? [["Música o DJ", calculo.dj] as [string, number]] : []),
+                    ["Proveedores", calculo.proveedores],
+                    ["Precio orientativo total", calculo.total],
+                  ] as [string, number][]).map(([etiqueta, importe]) => (
+                    <div key={etiqueta} className="flex flex-wrap justify-between gap-x-4 gap-y-1 border-b border-medio/30 pb-3">
+                      <dt className="font-medium">{etiqueta}</dt>
+                      <dd className="font-semibold text-guion">{euros(importe)}</dd>
+                    </div>
+                  ))}
+                </dl>
+                {calculo.personasCatering !== null && (
+                  <p className="mt-4 text-[0.95rem]">Estimación de catering calculada sobre {calculo.personasCatering} personas dentro del tramo seleccionado.</p>
+                )}
+                {calculo.avisoCatering && <p className="mt-4 text-[0.95rem]">{calculo.avisoCatering}</p>}
+                {calculo.pendientes.length > 0 && (
+                  <ul className="mt-4 list-disc space-y-2 pl-5 text-[0.95rem]">
+                    {calculo.pendientes.map((concepto) => <li key={concepto}>{concepto}</li>)}
+                  </ul>
+                )}
+              </section>
+            )}
             <div className="mt-8">
               <button type="button" onClick={anterior} className="btn border border-guion text-guion">
                 Anterior

@@ -1,0 +1,3 @@
+- [x] Añadir cálculo con las tarifas y reglas aprobadas al resumen existente.
+- [x] Ejecutar las seis pruebas solicitadas y verificar el flujo en la web.
+- [x] Mostrar resultados para revisión; pantalla definitiva y PDF fuera de este bloque.
