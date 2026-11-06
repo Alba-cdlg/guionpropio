@@ -169,6 +169,12 @@ export const FORMATOS_CATERING = ["Cóctel o finger food", "Buffet completo", "M
 
 export const OPCIONES_DJ = ["DJ básico", "DJ con equipo", "DJ con iluminación y efectos"];
 
+/* Punto de miles y símbolo detrás (2.590 €). Formato fijo: el Intl de es-ES
+ * no agrupa las cifras de 4 dígitos y depende de los datos del navegador. */
+export function euros(importe: number): string {
+  return `${String(Math.round(importe)).replace(/\B(?=(\d{3})+(?!\d))/g, ".")} €`;
+}
+
 const OBLIGATORIO = "Este campo es obligatorio.";
 
 export function validarPaso(paso: number, r: Respuestas): Record<string, string> {

@@ -17,6 +17,7 @@ import {
   TOTAL_PASOS,
   ZONAS,
   calcularPresupuesto,
+  euros,
   leerAcceso,
   validarPaso,
   type Acceso,
@@ -25,7 +26,6 @@ import {
 
 const TITLE = "Calcula tu presupuesto orientativo | Guion Propio";
 const DESC = "Presupuesto orientativo para tu evento temático con Guion Propio.";
-const euros = (importe: number) => new Intl.NumberFormat("es-ES", { style: "currency", currency: "EUR", maximumFractionDigits: 0 }).format(importe);
 const resumenCorto = (r: Respuestas) =>
   [r.tipo_celebracion, r.tematica.trim(), r.fecha.trim(), r.tamano, r.duracion, r.zona]
     .filter(Boolean)
