@@ -238,6 +238,7 @@ function Presupuesto() {
   }
 
   const calculo = resumen ? calcularPresupuesto(respuestas) : null;
+  const [generando, setGenerando] = useState(false);
 
   return (
     <div className="contenedor max-w-2xl pt-12 md:pt-20">
@@ -315,8 +316,23 @@ function Presupuesto() {
                   </button>
                   <button
                     type="button"
-                    disabled
-                    className="btn w-full border border-guion text-guion disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
+                    disabled={generando}
+                    onClick={async () => {
+                      setGenerando(true);
+                      try {
+                        const { crearPdfPresupuesto, descargarBlob } = await import("@/lib/pdfPresupuesto");
+                        const blob = await crearPdfPresupuesto({
+                          nombre: acceso.nombre,
+                          resumen: resumenCorto(respuestas),
+                          respuestas,
+                          calculo,
+                        });
+                        descargarBlob(blob, "estimacion-guion-propio.pdf");
+                      } finally {
+                        setGenerando(false);
+                      }
+                    }}
+                    className="btn w-full border border-guion text-guion disabled:cursor-wait disabled:opacity-50 sm:w-auto"
                   >
                     Descargar mi estimación en PDF
                   </button>

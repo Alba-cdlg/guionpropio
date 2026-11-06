@@ -3,6 +3,9 @@
 /** Dominio definitivo (pendiente). Se usa en sitemap.xml. */
 export const SITE_URL = "https://guionpropio.es";
 
+/** [EMAIL PENDIENTE] — email de contacto que aparece al pie del PDF. */
+export const CONTACTO_EMAIL = "[EMAIL PENDIENTE]";
+
 /** [URL DE INSTAGRAM PENDIENTE] — cuando exista, sustitúyela aquí. */
 export const INSTAGRAM_URL = "#instagram-pendiente";
 
