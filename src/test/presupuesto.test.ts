@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { calcularPresupuesto, RESPUESTAS_VACIAS, type Respuestas } from "@/lib/presupuesto";
+import { calcularPresupuesto, euros, RESPUESTAS_VACIAS, type Respuestas } from "@/lib/presupuesto";
 
 const respuestas = (cambios: Partial<Respuestas> = {}): Respuestas => ({
   ...RESPUESTAS_VACIAS, servicio: "Coordinación del día", tamano: "Hasta 20 personas",
@@ -86,5 +86,17 @@ describe("Reglas del cálculo", () => {
   it("no inventa tarifas para respuestas desconocidas o incompletas", () => {
     expect(calcularPresupuesto(respuestas({ servicio: "Desconocido" }))).toEqual({ tipo: "incompleto" });
     expect(calcularPresupuesto(respuestas({ servicios_estimar: ["Catering"] }))).toEqual({ tipo: "incompleto" });
+  });
+});
+
+describe("Formato de importes pedido por Alba", () => {
+  it("punto de miles y símbolo detrás, también con 4 cifras", () => {
+    expect(euros(2590)).toBe("2.590 €");
+    expect(euros(3640)).toBe("3.640 €");
+    expect(euros(7275)).toBe("7.275 €");
+  });
+  it("sin separador por debajo del millar", () => {
+    expect(euros(400)).toBe("400 €");
+    expect(euros(1050)).toBe("1.050 €");
   });
 });
