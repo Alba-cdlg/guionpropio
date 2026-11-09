@@ -147,6 +147,7 @@ export async function crearPdfPresupuesto(opts: {
         y -= 15.75;
       });
     }
+    y -= 5;
     parrafo("Estos conceptos no están sumados en el precio orientativo total.");
     y -= 6;
   }
