@@ -163,6 +163,7 @@ function Presupuesto() {
   const navigate = useNavigate();
   const [acceso, setAcceso] = useState<Acceso | null>(null);
   const [comprobado, setComprobado] = useState(false);
+  const [generando, setGenerando] = useState(false);
   const [paso, setPaso] = useState(1);
   const [respuestas, setRespuestas] = useState<Respuestas>(RESPUESTAS_VACIAS);
   const [errores, setErrores] = useState<Record<string, string>>({});
