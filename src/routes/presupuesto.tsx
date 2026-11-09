@@ -163,6 +163,7 @@ function Presupuesto() {
   const navigate = useNavigate();
   const [acceso, setAcceso] = useState<Acceso | null>(null);
   const [comprobado, setComprobado] = useState(false);
+  const [generando, setGenerando] = useState(false);
   const [paso, setPaso] = useState(1);
   const [respuestas, setRespuestas] = useState<Respuestas>(RESPUESTAS_VACIAS);
   const [errores, setErrores] = useState<Record<string, string>>({});
@@ -238,7 +239,6 @@ function Presupuesto() {
   }
 
   const calculo = resumen ? calcularPresupuesto(respuestas) : null;
-  const [generando, setGenerando] = useState(false);
 
   return (
     <div className="contenedor max-w-2xl pt-12 md:pt-20">
