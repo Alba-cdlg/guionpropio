@@ -238,7 +238,6 @@ function Presupuesto() {
   }
 
   const calculo = resumen ? calcularPresupuesto(respuestas) : null;
-  const [generando, setGenerando] = useState(false);
 
   return (
     <div className="contenedor max-w-2xl pt-12 md:pt-20">
