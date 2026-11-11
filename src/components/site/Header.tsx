@@ -1,9 +1,11 @@
-import { Link } from "@tanstack/react-router";
+import { Link, useLocation } from "@tanstack/react-router";
 import { Menu, X } from "lucide-react";
 import { useState } from "react";
 
 import logoCompleto from "@/assets/logos/logo-completo.webp.asset.json";
 import { FOTOS_NAV_LABEL } from "@/lib/config";
+import { enlaceActivo } from "@/lib/navegacion";
+import { cn } from "@/lib/utils";
 
 const enlaces = [
   { to: "/", label: "Inicio" },
@@ -13,6 +15,9 @@ const enlaces = [
 
 export function Header() {
   const [abierto, setAbierto] = useState(false);
+  const pathname = useLocation({ select: (location) => location.pathname });
+  const activo = enlaceActivo(pathname);
+  const marcaActiva = "text-guion underline decoration-mostaza decoration-2 underline-offset-8";
   return (
     <header className="sticky top-0 z-40 border-b border-piedra bg-crema/95 backdrop-blur">
       <div className="contenedor flex items-center justify-between gap-3 py-3">
@@ -25,8 +30,8 @@ export function Header() {
             <Link
               key={e.to}
               to={e.to}
-              className="inline-flex min-h-11 items-center font-medium text-tinta hover:text-guion"
-              activeProps={{ className: "text-guion underline decoration-mostaza decoration-2 underline-offset-8" }}
+              className={cn("inline-flex min-h-11 items-center font-medium hover:text-guion", activo === e.to ? marcaActiva : "text-tinta")}
+              aria-current={activo === e.to ? "page" : undefined}
               activeOptions={e.to === "/blog" ? { exact: false } : { exact: true }}
             >
               {e.label}
@@ -61,8 +66,8 @@ export function Header() {
               <li key={e.to}>
                 <Link
                   to={e.to}
-                  className="flex min-h-12 items-center text-lg font-medium text-tinta"
-                  activeProps={{ className: "text-guion" }}
+                  className={cn("flex min-h-12 items-center text-lg font-medium", activo === e.to ? marcaActiva : "text-tinta")}
+                  aria-current={activo === e.to ? "page" : undefined}
                   activeOptions={e.to === "/blog" ? { exact: false } : { exact: true }}
                   onClick={() => setAbierto(false)}
                 >
