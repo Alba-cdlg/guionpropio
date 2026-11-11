@@ -104,13 +104,22 @@ export async function crearPdfPresupuesto(opts: {
   const lh = 46, lw = (imagen.width / imagen.height) * lh;
   page.drawImage(imagen, { x: M, y: y - lh, width: lw, height: lh });
   const fecha = new Date().toLocaleDateString("es-ES", { day: "numeric", month: "long", year: "numeric" });
-  page.drawText(nombre, { x: M + ANCHO - negrita.widthOfTextAtSize(nombre, 11), y: y - 18, size: 11, font: negrita, color: TINTA });
-  page.drawText(fecha, { x: M + ANCHO - normal.widthOfTextAtSize(fecha, 10), y: y - 34, size: 10, font: normal, color: MEDIO });
+  page.drawText(fecha, { x: M + ANCHO - normal.widthOfTextAtSize(fecha, 10), y: y - 26, size: 10, font: normal, color: MEDIO });
   y -= lh + 28;
 
   parrafo(`Tu presupuesto orientativo, ${nombre}`, titulo, 22, MORADO);
   y -= 4;
-  parrafo(resumen);
+  const espacioTxt =
+    respuestas.tiene_espacio === "Ya tengo espacio"
+      ? respuestas.espacio_concreto === "Otro espacio" ? respuestas.otro_espacio.trim() : respuestas.espacio_concreto
+      : respuestas.tiene_espacio ? "Espacio por buscar" : "";
+  const unir = (xs: string[]) => xs.map((x) => x.trim()).filter(Boolean).join(" · ");
+  const linea1 = unir([respuestas.tipo_celebracion, respuestas.tematica, respuestas.fecha]);
+  const linea2 = unir([respuestas.tamano, respuestas.duracion, respuestas.zona, espacioTxt, respuestas.servicio, respuestas.nivel_tematica]);
+  const completa = unir([linea1, linea2]);
+  if (normal.widthOfTextAtSize(completa, 10.5) <= ANCHO) parrafo(completa);
+  else { parrafo(linea1); parrafo(linea2); }
+  void resumen;
   y -= 14;
 
   fila("Honorarios de organización", euros(calculo.honorarios), negrita, 11);
@@ -137,7 +146,7 @@ export async function crearPdfPresupuesto(opts: {
   if (calculo.pendientes.length > 0) {
     y -= 4;
     parrafo("Pendiente de definir", negrita, 12);
-    for (const p of calculo.pendientes) {
+    for (const p of calculo.pendientes.map((t) => t.replace(/: A definir/, ": a definir"))) {
       const lineas = partir(p, normal, 10.5, ANCHO - 14);
       espacio(15.75);
       page.drawCircle({ x: M + 4, y: y - 7, size: 1.6, color: TINTA });
