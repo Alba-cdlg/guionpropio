@@ -4,7 +4,7 @@
 export const SITE_URL = "https://guionpropio.es";
 
 /** [EMAIL PENDIENTE] — email de contacto que aparece al pie del PDF. */
-export const CONTACTO_EMAIL = "[EMAIL PENDIENTE]";
+export const CONTACTO_EMAIL = "guionpropio@gmail.com";
 
 /** [URL DE INSTAGRAM PENDIENTE] — cuando exista, sustitúyela aquí. */
 export const INSTAGRAM_URL = "#instagram-pendiente";
