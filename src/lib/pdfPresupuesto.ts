@@ -115,10 +115,11 @@ export async function crearPdfPresupuesto(opts: {
       : respuestas.tiene_espacio ? "Espacio por buscar" : "";
   const unir = (xs: string[]) => xs.map((x) => x.trim()).filter(Boolean).join(" · ");
   const linea1 = unir([respuestas.tipo_celebracion, respuestas.tematica, respuestas.fecha]);
-  const linea2 = unir([respuestas.tamano, respuestas.duracion, respuestas.zona, espacioTxt, respuestas.servicio, respuestas.nivel_tematica]);
-  const completa = unir([linea1, linea2]);
-  if (normal.widthOfTextAtSize(completa, 10.5) <= ANCHO) parrafo(completa);
-  else { parrafo(linea1); parrafo(linea2); }
+  const linea2 = unir([respuestas.tamano, respuestas.duracion, respuestas.zona, espacioTxt]);
+  const linea3 = unir([respuestas.servicio, respuestas.nivel_tematica ? `Nivel de temática: ${respuestas.nivel_tematica}` : ""]);
+  parrafo(linea1);
+  parrafo(linea2);
+  parrafo(linea3);
   void resumen;
   y -= 14;
 
