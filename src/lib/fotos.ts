@@ -13,7 +13,12 @@ export type Foto = {
 };
 
 export const fotos: Foto[] = [
-  { imagen: "fotos-06", alt: "[TEXTO ALTERNATIVO]", categoria: "[CATEGORÍA]", titulo: "[TÍTULO]", etiqueta: "[ETIQUETA]" },
+  {
+    imagen: "fotos-06",
+    alt: "Mesa de banquete de boda con decoración de El Señor de los Anillos.",
+    categoria: "Bodas",
+    titulo: "Boda temática con ambientación en El Señor de los Anillos",
+  },
   { imagen: "fotos-05", alt: "[TEXTO ALTERNATIVO]", categoria: "[CATEGORÍA]", titulo: "[TÍTULO]", etiqueta: "[ETIQUETA]" },
   { imagen: "fotos-04", alt: "[TEXTO ALTERNATIVO]", categoria: "[CATEGORÍA]", titulo: "[TÍTULO]", etiqueta: "[ETIQUETA]" },
   { imagen: "fotos-03", alt: "[TEXTO ALTERNATIVO]", categoria: "[CATEGORÍA]", titulo: "[TÍTULO]", etiqueta: "[ETIQUETA]" },
