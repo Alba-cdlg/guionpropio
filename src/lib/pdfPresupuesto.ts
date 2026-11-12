@@ -2,7 +2,7 @@
  * PDF de la estimación (solo navegador). Mismo contenido que la pantalla de resultado.
  * Importar dinámicamente: usa canvas y fetch.
  */
-import { PDFDocument, rgb, type PDFFont, type PDFPage } from "pdf-lib";
+import { PDFArray, PDFDocument, PDFName, PDFString, rgb, type PDFFont, type PDFPage } from "pdf-lib";
 import fontkit from "@pdf-lib/fontkit";
 import frauncesUrl from "@fontsource/fraunces/files/fraunces-latin-600-normal.woff?url";
 import figtreeUrl from "@fontsource/figtree/files/figtree-latin-400-normal.woff?url";
@@ -100,6 +100,24 @@ export async function crearPdfPresupuesto(opts: {
     y -= tam * 0.6;
   };
 
+  // Enlace activo: anotación Link sobre el rectángulo del texto
+  const enlace = (url: string, x: number, yBase: number, ancho: number, alto: number) => {
+    const ctx = doc.context;
+    const ref = ctx.register(
+      ctx.obj({
+        Type: "Annot",
+        Subtype: "Link",
+        Rect: [x, yBase, x + ancho, yBase + alto],
+        Border: [0, 0, 0],
+        A: { Type: "Action", S: "URI", URI: PDFString.of(url) },
+      }),
+    );
+    const prev = page.node.lookup(PDFName.of("Annots"));
+    const arr = prev instanceof PDFArray ? prev : PDFArray.withContext(ctx);
+    arr.push(ref);
+    page.node.set(PDFName.of("Annots"), arr);
+  };
+
   // Cabecera: logo, nombre y fecha
   const lh = 46, lw = (imagen.width / imagen.height) * lh;
   page.drawImage(imagen, { x: M, y: y - lh, width: lw, height: lh });
@@ -176,8 +194,7 @@ export async function crearPdfPresupuesto(opts: {
     thickness: 0.6,
     color: MOSTAZA,
   });
-  page.link(VIDEOLLAMADA_URL, { x: M, y: y - 13, width: anchoEnlace, height: 14 });
-  y -= 15.75;
+  page.link(VIDEOLLAMADA_URL, { x: M, y: y - 13, width: anchoEnlace, height: 14 });  y -= 15.75;
   y -= 10;
 
   const aviso =
