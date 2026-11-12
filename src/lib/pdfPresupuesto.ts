@@ -8,7 +8,7 @@ import frauncesUrl from "@fontsource/fraunces/files/fraunces-latin-600-normal.wo
 import figtreeUrl from "@fontsource/figtree/files/figtree-latin-400-normal.woff?url";
 import figtreeBoldUrl from "@fontsource/figtree/files/figtree-latin-600-normal.woff?url";
 import logo from "@/assets/logos/logo-completo.webp.asset.json";
-import { CONTACTO_EMAIL, SITE_URL } from "@/lib/config";
+import { CONTACTO_EMAIL, SITE_URL, VIDEOLLAMADA_URL } from "@/lib/config";
 import { euros, type CalculoPresupuesto, type Respuestas } from "@/lib/presupuesto";
 
 type Automatico = Extract<CalculoPresupuesto, { tipo: "automatico" }>;
@@ -162,6 +162,22 @@ export async function crearPdfPresupuesto(opts: {
     y -= 6;
   }
   parrafo("Importes sin IVA. El IVA y los impuestos aplicables se detallarán en el presupuesto final.");
+  y -= 10;
+
+  // Enlace de videollamada, justo antes del aviso legal
+  parrafo("¿Lo vemos con calma? Reserva una videollamada de 30 minutos, sin coste y sin compromiso:");
+  const textoEnlace = "calendar.app.google/5HnJ9RCV3mjGxWSo9";
+  espacio(15.75);
+  const anchoEnlace = normal.widthOfTextAtSize(textoEnlace, 10.5);
+  page.drawText(textoEnlace, { x: M, y: y - 10.5, size: 10.5, font: normal, color: MORADO });
+  page.drawLine({
+    start: { x: M, y: y - 12.5 },
+    end: { x: M + anchoEnlace, y: y - 12.5 },
+    thickness: 0.6,
+    color: MOSTAZA,
+  });
+  page.link(VIDEOLLAMADA_URL, { x: M, y: y - 13, width: anchoEnlace, height: 14 });
+  y -= 15.75;
   y -= 10;
 
   const aviso =

@@ -9,5 +9,8 @@ export const CONTACTO_EMAIL = "guionpropio@gmail.com";
 /** [URL DE INSTAGRAM PENDIENTE] — cuando exista, sustitúyela aquí. */
 export const INSTAGRAM_URL = "#instagram-pendiente";
 
+/** Enlace de reservas de videollamada (Google Calendar). */
+export const VIDEOLLAMADA_URL = "https://calendar.app.google/5HnJ9RCV3mjGxWSo9";
+
 /** Nombre del enlace de la página de fotos en el menú. */
 export const FOTOS_NAV_LABEL = "Fotos";
