@@ -2,13 +2,13 @@
  * PDF de la estimación (solo navegador). Mismo contenido que la pantalla de resultado.
  * Importar dinámicamente: usa canvas y fetch.
  */
-import { PDFDocument, rgb, type PDFFont, type PDFPage } from "pdf-lib";
+import { PDFArray, PDFDocument, PDFName, PDFString, rgb, type PDFFont, type PDFPage } from "pdf-lib";
 import fontkit from "@pdf-lib/fontkit";
 import frauncesUrl from "@fontsource/fraunces/files/fraunces-latin-600-normal.woff?url";
 import figtreeUrl from "@fontsource/figtree/files/figtree-latin-400-normal.woff?url";
 import figtreeBoldUrl from "@fontsource/figtree/files/figtree-latin-600-normal.woff?url";
 import logo from "@/assets/logos/logo-completo.webp.asset.json";
-import { CONTACTO_EMAIL, SITE_URL } from "@/lib/config";
+import { CONTACTO_EMAIL, SITE_URL, VIDEOLLAMADA_URL } from "@/lib/config";
 import { euros, type CalculoPresupuesto, type Respuestas } from "@/lib/presupuesto";
 
 type Automatico = Extract<CalculoPresupuesto, { tipo: "automatico" }>;
@@ -100,6 +100,24 @@ export async function crearPdfPresupuesto(opts: {
     y -= tam * 0.6;
   };
 
+  // Enlace activo: anotación Link sobre el rectángulo del texto
+  const enlace = (url: string, x: number, yBase: number, ancho: number, alto: number) => {
+    const ctx = doc.context;
+    const ref = ctx.register(
+      ctx.obj({
+        Type: "Annot",
+        Subtype: "Link",
+        Rect: [x, yBase, x + ancho, yBase + alto],
+        Border: [0, 0, 0],
+        A: { Type: "Action", S: "URI", URI: PDFString.of(url) },
+      }),
+    );
+    const prev = page.node.lookup(PDFName.of("Annots"));
+    const arr = prev instanceof PDFArray ? prev : PDFArray.withContext(ctx);
+    arr.push(ref);
+    page.node.set(PDFName.of("Annots"), arr);
+  };
+
   // Cabecera: logo, nombre y fecha
   const lh = 46, lw = (imagen.width / imagen.height) * lh;
   page.drawImage(imagen, { x: M, y: y - lh, width: lw, height: lh });
@@ -162,6 +180,21 @@ export async function crearPdfPresupuesto(opts: {
     y -= 6;
   }
   parrafo("Importes sin IVA. El IVA y los impuestos aplicables se detallarán en el presupuesto final.");
+  y -= 10;
+
+  // Enlace de videollamada, justo antes del aviso legal
+  parrafo("¿Lo vemos con calma? Reserva una videollamada de 30 minutos, sin coste y sin compromiso:");
+  const textoEnlace = "calendar.app.google/5HnJ9RCV3mjGxWSo9";
+  espacio(15.75);
+  const anchoEnlace = normal.widthOfTextAtSize(textoEnlace, 10.5);
+  page.drawText(textoEnlace, { x: M, y: y - 10.5, size: 10.5, font: normal, color: MORADO });
+  page.drawLine({
+    start: { x: M, y: y - 12.5 },
+    end: { x: M + anchoEnlace, y: y - 12.5 },
+    thickness: 0.6,
+    color: MOSTAZA,
+  });
+  enlace(VIDEOLLAMADA_URL, M, y - 13, anchoEnlace, 14);  y -= 15.75;
   y -= 10;
 
   const aviso =

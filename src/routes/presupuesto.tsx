@@ -1,6 +1,7 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 
+import { VIDEOLLAMADA_URL } from "@/lib/config";
 import {
   CLAVE_RESPUESTAS,
   DURACIONES,
@@ -311,9 +312,14 @@ function Presupuesto() {
                   </p>
                 </div>
                 <div className="mt-8 space-y-3">
-                  <button type="button" className="btn btn-secundario w-full sm:w-auto">
+                  <a
+                    href={VIDEOLLAMADA_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn-secundario w-full sm:w-auto"
+                  >
                     Reserva una videollamada y lo vemos con calma
-                  </button>
+                  </a>
                   <button
                     type="button"
                     disabled={generando}
@@ -360,9 +366,14 @@ function Presupuesto() {
                   {calculo.mensaje}
                 </p>
                 <div className="mt-8 space-y-3">
-                  <button type="button" className="btn btn-secundario w-full sm:w-auto">
+                  <a
+                    href={VIDEOLLAMADA_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn-secundario w-full sm:w-auto"
+                  >
                     Reserva una videollamada y lo vemos con calma
-                  </button>
+                  </a>
                   <p className="text-center sm:text-left">
                     <button
                       type="button"
