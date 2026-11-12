@@ -194,7 +194,7 @@ export async function crearPdfPresupuesto(opts: {
     thickness: 0.6,
     color: MOSTAZA,
   });
-  page.link(VIDEOLLAMADA_URL, { x: M, y: y - 13, width: anchoEnlace, height: 14 });  y -= 15.75;
+  enlace(VIDEOLLAMADA_URL, M, y - 13, anchoEnlace, 14);  y -= 15.75;
   y -= 10;
 
   const aviso =
