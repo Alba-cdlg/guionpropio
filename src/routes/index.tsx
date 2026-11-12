@@ -208,7 +208,15 @@ function Inicio() {
                       <AccordionTrigger className="min-h-14 gap-4 py-4 font-display text-lg font-medium text-guion hover:no-underline md:text-xl [&>svg]:text-medio">
                         {q.p}
                       </AccordionTrigger>
-                      <AccordionContent className="text-base leading-relaxed text-tinta">{q.r}</AccordionContent>
+                      <AccordionContent className="text-base leading-relaxed text-tinta">
+                        {q.enlace ? (
+                          <>
+                            {q.r.slice(0, q.r.indexOf(q.enlace.texto))}
+                            <Link to={q.enlace.destino} className="underline">{q.enlace.texto}</Link>
+                            {q.r.slice(q.r.indexOf(q.enlace.texto) + q.enlace.texto.length)}
+                          </>
+                        ) : q.r}
+                      </AccordionContent>
                     </AccordionItem>
                   ))}
                 </Accordion>
