@@ -5,7 +5,7 @@ import type { Articulo } from "@/lib/blog";
 export const articulo: Articulo = {
   slug: "organizar-fiesta-tematica",
   titulo: "Cómo organizar una fiesta temática sin perder la cabeza",
-  fecha: "[FECHA DE PUBLICACIÓN DE LA WEB]",
+  fecha: "20 de octubre de 2026",
   seoTitle: "Cómo organizar una fiesta temática sin agobios | Guion Propio",
   seoDescription:
     "Organizar una fiesta temática sin perder la cabeza es posible: qué decidir primero, cómo coordinar proveedores y cuándo compensa pedir ayuda.",
