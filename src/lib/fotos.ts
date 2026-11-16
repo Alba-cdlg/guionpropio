@@ -19,11 +19,36 @@ export const fotos: Foto[] = [
     categoria: "Bodas",
     titulo: "Boda temática con ambientación en El Señor de los Anillos",
   },
-  { imagen: "fotos-05", alt: "[TEXTO ALTERNATIVO]", categoria: "[CATEGORÍA]", titulo: "[TÍTULO]", etiqueta: "[ETIQUETA]" },
-  { imagen: "fotos-04", alt: "[TEXTO ALTERNATIVO]", categoria: "[CATEGORÍA]", titulo: "[TÍTULO]", etiqueta: "[ETIQUETA]" },
-  { imagen: "fotos-03", alt: "[TEXTO ALTERNATIVO]", categoria: "[CATEGORÍA]", titulo: "[TÍTULO]", etiqueta: "[ETIQUETA]" },
-  { imagen: "fotos-02", alt: "[TEXTO ALTERNATIVO]", categoria: "[CATEGORÍA]", titulo: "[TÍTULO]", etiqueta: "[ETIQUETA]" },
-  { imagen: "fotos-01", alt: "[TEXTO ALTERNATIVO]", categoria: "[CATEGORÍA]", titulo: "[TÍTULO]", etiqueta: "[ETIQUETA]" },
+  {
+    imagen: "fotos-05",
+    alt: "Banquete de boda con bufandas y estandartes de las casas de Harry Potter, velas flotantes y varitas en cada plato.",
+    categoria: "Bodas",
+    titulo: "Boda temática con ambientación en Harry Potter",
+  },
+  {
+    imagen: "fotos-04",
+    alt: "Fiesta de cumpleaños con decoración de Star Wars: Halcón Milenario colgado del techo, tarta de Darth Vader y globo de R2-D2.",
+    categoria: "Cumpleaños",
+    titulo: "40 cumpleaños con ambientación en Star Wars",
+  },
+  {
+    imagen: "fotos-03",
+    alt: "Cóctel de boda al aire libre con un mapa de Poniente como seating plan y estandartes de las casas de Juego de Tronos.",
+    categoria: "Bodas",
+    titulo: "Boda temática con ambientación en Juego de Tronos",
+  },
+  {
+    imagen: "fotos-02",
+    alt: "Cumpleaños infantil en un jardín con photocall de The Legend of Zelda, globos verdes y dorados y castillo hinchable.",
+    categoria: "Cumpleaños",
+    titulo: "Cumpleaños de 12 años con ambientación en The Legend of Zelda",
+  },
+  {
+    imagen: "fotos-01",
+    alt: "Cumpleaños infantil al aire libre con decoración de Super Mario Bros: tarta de Mario, tuberías verdes, bloques sorpresa e hinchable.",
+    categoria: "Cumpleaños",
+    titulo: "Cumpleaños de 6 años con ambientación en Super Mario Bros.",
+  },
 ];
 
 const clave = (c: string) => c.trim().toLocaleLowerCase("es");

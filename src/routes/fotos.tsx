@@ -33,7 +33,10 @@ function Fotos() {
       <h1 className="text-5xl md:text-7xl">
         <span className="subrayado">Vuestros mundos</span>
       </h1>
-      <p className="mt-6 max-w-2xl">[TEXTO PENDIENTE]</p>
+      <p className="mt-6 max-w-2xl">
+        Cada celebración puede tener su propio mundo. Aquí tienes algunas ideas de cómo podría verse el tuyo: de una
+        boda en la Tierra Media a un cumpleaños en el Reino Champiñón.
+      </p>
 
       {mostrarFiltros(fotos) && (
         <div role="group" aria-label="Filtrar por temática" className="mt-10 flex flex-wrap gap-2">
