@@ -1,5 +1,6 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { enviarAMailerLite } from "@/lib/mailerlite.functions";
 
 import { VIDEOLLAMADA_URL } from "@/lib/config";
 import {
@@ -179,6 +180,29 @@ function Presupuesto() {
     setAcceso(a);
     setComprobado(true);
   }, [navigate]);
+
+  const ultimoEnvio = useRef<string>("");
+  useEffect(() => {
+    if (!resumen || !acceso) return;
+    const r = respuestas;
+    const espacio =
+      r.tiene_espacio === "Ya tengo espacio"
+        ? r.espacio_concreto === "Otro espacio" ? r.otro_espacio.trim() : r.espacio_concreto
+        : r.tiene_espacio;
+    const payload = {
+      email: acceso.email,
+      fields: {
+        name: acceso.nombre, tipo_celebracion: r.tipo_celebracion, personas: r.tamano,
+        duracion: r.duracion, tematica: r.tematica.trim(), fecha_evento: r.fecha.trim(),
+        zona: r.zona, espacio, servicio: r.servicio, nivel_tematica: r.nivel_tematica,
+        servicios: r.servicios_estimar.join(", "), idea: r.idea.trim(),
+      },
+    };
+    const firma = JSON.stringify(payload);
+    if (firma === ultimoEnvio.current) return;
+    ultimoEnvio.current = firma;
+    enviarAMailerLite({ data: payload }).catch(() => {});
+  }, [resumen, acceso, respuestas]);
 
   if (!comprobado || !acceso) {
     return <div className="contenedor max-w-2xl pt-12 md:pt-20" aria-hidden="true" />;
