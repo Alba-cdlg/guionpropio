@@ -1,12 +1,8 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, redirect } from "@tanstack/react-router";
 
-import { headLegal, PaginaLegal } from "@/components/site/PaginaLegal";
-
+// Las cookies se explican dentro de la política de privacidad.
 export const Route = createFileRoute("/cookies")({
-  head: headLegal("Cookies"),
-  component: Cookies,
+  beforeLoad: () => {
+    throw redirect({ to: "/privacidad", hash: "cookies", statusCode: 301 });
+  },
 });
-
-function Cookies() {
-  return <PaginaLegal titulo="Cookies" />;
-}

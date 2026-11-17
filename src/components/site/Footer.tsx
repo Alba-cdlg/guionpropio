@@ -28,7 +28,7 @@ export function Footer() {
               <Link to="/privacidad" className="enlace inline-flex min-h-11 items-center">Privacidad</Link>
             </li>
             <li>
-              <Link to="/cookies" className="enlace inline-flex min-h-11 items-center">Cookies</Link>
+              <Link to="/privacidad" hash="cookies" className="enlace inline-flex min-h-11 items-center">Cookies</Link>
             </li>
           </ul>
         </nav>

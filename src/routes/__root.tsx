@@ -13,6 +13,7 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
+import { AvisoCookies } from "@/components/site/AvisoCookies";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
 function NotFoundComponent() {
@@ -129,6 +130,7 @@ function RootComponent() {
         <Outlet />
       </main>
       <Footer />
+      <AvisoCookies />
     </QueryClientProvider>
   );
 }
