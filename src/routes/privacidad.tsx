@@ -38,7 +38,7 @@ function Privacidad() {
       <ul>
         <li>MailerLite (MailerLite Limited, Irlanda): guarda tu nombre, tu email y tus respuestas, envía los emails y me dice si los abres y en qué enlaces haces clic.</li>
         <li>Google (Google Ireland Ltd.): Gmail para el correo, y Google Calendar y Google Meet para las videollamadas.</li>
-        <li>Lovable: aloja esta web.</li>
+        <li>Lovable: aloja esta web y cuenta las visitas de forma anónima.</li>
       </ul>
       <p>Alguno de estos servicios puede tratar datos fuera del Espacio Económico Europeo. Cuando pasa, lo hace con las garantías que pide la normativa, como las cláusulas contractuales tipo.</p>
 
@@ -56,6 +56,7 @@ function Privacidad() {
         <li>que ya has visto el aviso de cookies, para no enseñártelo cada vez;</li>
         <li>tu acceso a la calculadora de presupuesto, que dura 7 días desde que dejas tus datos.</li>
       </ul>
+      <p>Para saber cuántas personas visitan la web, uso las estadísticas de Lovable. Cuentan las páginas vistas, de dónde llega la gente, el país, el dispositivo, el tiempo que pasa en la web y en qué hace clic. No usan cookies, no guardan nada en tu navegador y no te identifican.</p>
       <p>Son necesarias para que la web funcione, no sirven para seguirte y no se comparten con nadie. Puedes borrarlas cuando quieras desde la configuración de tu navegador. Si lo haces, la calculadora te volverá a pedir el nombre y el email.</p>
 
       <p>Consulta también el <Link to="/aviso-legal" className="enlace">aviso legal</Link>.</p>
