@@ -23,7 +23,7 @@ function Cuerpo() {
       <p>
         Tienes la idea. Tienes la fecha, más o menos. Y tienes una pregunta que no te deja avanzar: ¿cuánto me va a costar esto?
       </p>
-      <p>Así que preguntas. Y la respuesta casi siempre es la misma: «depende».</p>
+      <p>Así que preguntas. Y la respuesta casi siempre es la misma: "depende".</p>
       <p>
         Es verdad, depende. Pero dicho así no ayuda mucho. Para saber cuánto cuesta una fiesta temática, primero hay que
         entender qué hay dentro del presupuesto de un evento temático: qué conceptos lo forman, qué hace que suba y dónde se
