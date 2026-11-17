@@ -102,6 +102,21 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   errorComponent: ErrorComponent,
 });
 
+const TIDIO_SCRIPT_SRC = "https://code.tidio.co/6phosnnysptvjnx9qdpkdajcj2vzrva1.js";
+
+// Tidio's own snippet goes just before </body>. React hoists <script src async>
+// into <head>, so the tag is appended to <body> after hydration instead.
+function TidioChat() {
+  useEffect(() => {
+    if (document.querySelector(`script[src="${TIDIO_SCRIPT_SRC}"]`)) return;
+    const script = document.createElement("script");
+    script.src = TIDIO_SCRIPT_SRC;
+    script.async = true;
+    document.body.appendChild(script);
+  }, []);
+  return null;
+}
+
 function RootShell({ children }: { children: ReactNode }) {
   return (
     <html lang="es">
@@ -111,6 +126,7 @@ function RootShell({ children }: { children: ReactNode }) {
       <body>
         {children}
         <Scripts />
+        <TidioChat />
       </body>
     </html>
   );
