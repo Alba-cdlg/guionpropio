@@ -12,7 +12,7 @@ function AvisoLegal() {
   return (
     <PaginaLegal titulo="Aviso legal">
       <p>La Ley 34/2002, de Servicios de la Sociedad de la Información y de Comercio Electrónico (LSSI), pide que aparezcan aquí los datos de quien está detrás de guionpropio.lovable.app («esta web»).</p>
-      <DatosTitular titular="Alba Cañedo de la Grana, con el nombre comercial Guion Propio («la titular»)" />
+      <DatosTitular titular={'Alba Cañedo de la Grana, con el nombre comercial Guion Propio ("la titular")'} />
 
       <h2>1. Para qué sirve esta web</h2>
       <p>Esta web cuenta qué hago, publica el blog y facilita el contacto. Aquí no se contrata nada. Cualquier servicio se acuerda después, por escrito y con su presupuesto.</p>
