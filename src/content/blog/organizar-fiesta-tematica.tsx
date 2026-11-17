@@ -28,7 +28,7 @@ function Cuerpo() {
         Organizar una fiesta temática tiene algo especial: no solo hay que organizar una celebración, también hay que conseguir que parezca que pertenece a un mundo concreto. Y eso, sin un poco de orden, se convierte enseguida en otro motivo de estrés.
       </p>
       <p>
-        No te voy a decir que no te agobies. Te voy a contar cómo lo ordeno yo, paso a paso, para que puedas hacerlo con calma. Y si en algún momento ves que prefieres delegar una parte, también te cuento cuándo compensa.
+        No te voy a decir que no te agobies. Te voy a contar cómo ordenarlo, paso a paso, para que puedas hacerlo con calma. Y si en algún momento ves que prefieres delegar una parte, también te cuento cuándo compensa.
       </p>
 
       <h2>Por qué un evento temático agobia más de lo que parece</h2>
