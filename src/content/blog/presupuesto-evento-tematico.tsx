@@ -119,7 +119,7 @@ function Cuerpo() {
         </li>
       </ul>
 
-      <h3>Lo que queda «a definir»</h3>
+      <h3>Lo que queda "a definir"</h3>
       <p>
         A veces un presupuesto inicial lleva conceptos sin importe: decoración «a definir», actividades «a definir».
       </p>
