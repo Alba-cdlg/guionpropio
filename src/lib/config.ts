@@ -6,8 +6,8 @@ export const SITE_URL = "https://guionpropio.es";
 /** [EMAIL PENDIENTE] — email de contacto que aparece al pie del PDF. */
 export const CONTACTO_EMAIL = "guionpropio@gmail.com";
 
-/** [URL DE INSTAGRAM PENDIENTE] — cuando exista, sustitúyela aquí. */
-export const INSTAGRAM_URL = "#instagram-pendiente";
+/** Perfil de Instagram de Guion Propio. */
+export const INSTAGRAM_URL = "https://www.instagram.com/guionpropioeventos/";
 
 /** Enlace de reservas de videollamada (Google Calendar). */
 export const VIDEOLLAMADA_URL = "https://calendar.app.google/5HnJ9RCV3mjGxWSo9";
