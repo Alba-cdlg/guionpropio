@@ -8,7 +8,7 @@ import frauncesUrl from "@fontsource/fraunces/files/fraunces-latin-600-normal.wo
 import figtreeUrl from "@fontsource/figtree/files/figtree-latin-400-normal.woff?url";
 import figtreeBoldUrl from "@fontsource/figtree/files/figtree-latin-600-normal.woff?url";
 import logo from "@/assets/logos/logo-completo.webp.asset.json";
-import { CONTACTO_EMAIL, SITE_URL, VIDEOLLAMADA_URL } from "@/lib/config";
+import { CONTACTO_EMAIL, VIDEOLLAMADA_URL } from "@/lib/config";
 import { euros, type CalculoPresupuesto, type Respuestas } from "@/lib/presupuesto";
 
 type Automatico = Extract<CalculoPresupuesto, { tipo: "automatico" }>;
@@ -212,7 +212,7 @@ export async function crearPdfPresupuesto(opts: {
   y -= altoAviso;
 
   // Pie en todas las páginas
-  const web = SITE_URL.replace(/^https?:\/\//, "");
+  const web = "guionpropio.lovable.app";
   const pie = `Guion Propio · ${web} · ${CONTACTO_EMAIL}`;
   for (const p of doc.getPages()) {
     p.drawLine({ start: { x: M, y: 46 }, end: { x: M + ANCHO, y: 46 }, thickness: 0.5, color: PIEDRA });
