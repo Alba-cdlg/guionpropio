@@ -1,5 +1,6 @@
 import type { ComponentType } from "react";
 
+import { articulo as ideasEventoTematico } from "@/content/blog/ideas-evento-tematico";
 import { articulo as organizarFiestaTematica } from "@/content/blog/organizar-fiesta-tematica";
 import { articulo as presupuestoEventoTematico } from "@/content/blog/presupuesto-evento-tematico";
 
@@ -19,6 +20,6 @@ export type Articulo = {
 };
 
 // Para añadir un artículo: crea un archivo en src/content/blog/ y añádelo al principio de esta lista.
-export const articulos: Articulo[] = [presupuestoEventoTematico, organizarFiestaTematica];
+export const articulos: Articulo[] = [ideasEventoTematico, presupuestoEventoTematico, organizarFiestaTematica];
 
 export const buscarArticulo = (slug: string) => articulos.find((a) => a.slug === slug);
