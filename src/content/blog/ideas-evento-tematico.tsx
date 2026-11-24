@@ -149,8 +149,7 @@ function Cuerpo() {
         <Imagen
           nombre="blog-ideas-evento-tematico-interior"
           alt="Salón ambientado para una boda inspirada en Juego de Tronos"
-          ratio="3 / 2"
-          etiqueta="blog-ideas-evento-tematico-interior.webp · horizontal 3:2"
+          etiqueta="blog-ideas-evento-tematico-interior.webp · vertical"
         />
       </div>
 
